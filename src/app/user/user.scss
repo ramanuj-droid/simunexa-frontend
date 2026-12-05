@@ -1,0 +1,759 @@
+
+/* =========================================
+   SIMUNEXA USER WORKBENCH
+========================================= */
+
+.user-workbench {
+  min-height: 100vh;
+  background: #f3f7fd;
+  color: #15284a;
+
+  &__layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: calc(100vh - 64px);
+  }
+
+  &__main {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 22px 24px 30px;
+  }
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.workbench-hero {
+  position: relative;
+  min-height: 185px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 30px 36px;
+  border-radius: 13px;
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      circle at 78% 55%,
+      rgba(0, 153, 255, 0.35),
+      transparent 30%
+    ),
+    linear-gradient(
+      110deg,
+      #102f67 0%,
+      #0754a6 65%,
+      #0875d1 100%
+    );
+
+  &__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    color: #d9edff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+
+  &__eyebrow-icon {
+    font-size: 18px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -1.4px;
+  }
+
+  p {
+    margin: 12px 0 0;
+    color: #d7eaff;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+  }
+
+  &__visual {
+    position: absolute;
+    top: -100px;
+    right: 8%;
+    width: 430px;
+    height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.65;
+  }
+
+  &__orbit {
+    position: absolute;
+    width: 330px;
+    height: 180px;
+    border: 1px solid rgba(123, 212, 255, 0.55);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+
+    &--two {
+      width: 390px;
+      height: 230px;
+      transform: rotate(35deg);
+    }
+  }
+
+  &__visual-symbol {
+    color: #bceaff;
+    font-size: 150px;
+    text-shadow: 0 0 35px rgba(85, 201, 255, 0.8);
+  }
+
+  &__visual-label {
+    position: absolute;
+    right: 15px;
+    bottom: 65px;
+    color: rgba(218, 240, 255, 0.65);
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+}
+
+/* =========================================
+   GENERAL SECTION HEADINGS
+========================================= */
+
+.workbench-section {
+  margin-top: 23px;
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+
+    h2 {
+      margin: 0;
+      color: #172c50;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    p {
+      margin: 5px 0 0;
+      color: #8290a7;
+      font-size: 13px;
+    }
+  }
+}
+
+/* =========================================
+   WORKSPACE ACTION CARDS
+========================================= */
+
+.workbench-actions {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.work-action {
+  position: relative;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  overflow: hidden;
+  border: 1px solid #e2eaf5;
+  border-radius: 13px;
+  background: #ffffff;
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #c5d9f4;
+    box-shadow: 0 10px 24px rgba(30, 70, 130, 0.09);
+  }
+
+  &__icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 32px;
+  }
+
+  &__content {
+    min-width: 0;
+  }
+
+  &__number {
+    display: block;
+    margin-bottom: 4px;
+    color: #8292ad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  h3 {
+    margin: 0;
+    color: #1b3157;
+    font-size: 16px;
+    font-weight: 750;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #71809a;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 13px;
+    bottom: 12px;
+    color: #1265d8;
+    font-size: 20px;
+  }
+
+  &--simulation {
+    .work-action__icon {
+      color: #1472dc;
+      background: #e6f2ff;
+    }
+  }
+
+  &--laboratory {
+    .work-action__icon {
+      color: #7055db;
+      background: #efebff;
+    }
+  }
+
+  &--explore {
+    .work-action__icon {
+      color: #129c72;
+      background: #e4f8ef;
+    }
+  }
+
+  &--project {
+    .work-action__icon {
+      color: #d88b20;
+      background: #fff3db;
+    }
+  }
+}
+
+/* =========================================
+   WORKSPACE CONTENT GRID
+========================================= */
+
+.workbench-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 15px;
+  margin-top: 17px;
+}
+
+/* =========================================
+   COMMON WORKSPACE PANEL
+========================================= */
+
+.workbench-panel {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e0e8f3;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(30, 65, 120, 0.025);
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+
+    > div {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    h2 {
+      margin: 0;
+      color: #1b3054;
+      font-size: 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    a {
+      color: #1265d8;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+
+      &:hover {
+        color: #064ba8;
+      }
+    }
+  }
+
+  &__heading-icon {
+    color: #1265d8;
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   CONTINUE WORKING / RECENT PROJECTS
+========================================= */
+
+.workbench-recent {
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.recent-project {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f7;
+  text-decoration: none;
+
+  &:first-child {
+    border-top: none;
+  }
+
+  &:hover {
+    .recent-project__thumbnail {
+      border-color: #b6d1f4;
+      background: #e4f0ff;
+    }
+
+    .recent-project__content h3 {
+      color: #1265d8;
+    }
+  }
+
+  &__thumbnail {
+    width: 80px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dce7f5;
+    border-radius: 8px;
+    color: #1265d8;
+    background: linear-gradient(135deg, #eaf3ff, #d5e8ff);
+    font-size: 27px;
+    transition: all 0.2s ease;
+  }
+
+  &__content {
+    min-width: 0;
+    flex: 1;
+
+    h3 {
+      margin: 0;
+      overflow: hidden;
+      color: #213656;
+      font-size: 13px;
+      font-weight: 750;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    p {
+      margin: 4px 0;
+      overflow: hidden;
+      color: #8190a7;
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      span {
+        margin: 0 5px;
+      }
+    }
+  }
+
+  &__progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    > div {
+      height: 5px;
+      flex: 1;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #e8edf5;
+
+      span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #1680e9;
+      }
+    }
+
+    small {
+      color: #50617d;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+
+  &__open {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d6e6fb;
+    border-radius: 50%;
+    color: #1265d8;
+    background: #edf5ff;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   QUICK ACCESS TOOLS
+========================================= */
+
+.workbench-tools {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+}
+
+.quick-tool {
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e0e9f7;
+  border-radius: 10px;
+  color: #263c62;
+  background: #f7faff;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #a9c9f5;
+    color: #1265d8;
+    background: #edf5ff;
+
+    .quick-tool__icon {
+      transform: translateY(-2px);
+    }
+  }
+
+  &__icon {
+    color: #6556dc;
+    font-size: 28px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+}
+
+/* =========================================
+   WORKBENCH FOOTER
+========================================= */
+
+.workbench-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 4px 0;
+  color: #8996aa;
+  font-size: 11px;
+
+  span:first-child {
+    font-weight: 700;
+    color: #61728e;
+  }
+}
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 1250px) {
+  .user-workbench {
+    &__main {
+      padding-right: 18px;
+      padding-left: 18px;
+    }
+  }
+
+  .workbench-actions {
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .workbench-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .user-workbench {
+    &__main {
+      padding: 18px;
+    }
+  }
+
+  .workbench-hero {
+    &__visual {
+      right: -30px;
+      opacity: 0.45;
+    }
+  }
+
+  .work-action {
+    padding: 14px;
+    gap: 11px;
+
+    &__icon {
+      width: 55px;
+      height: 55px;
+      font-size: 27px;
+    }
+
+    h3 {
+      font-size: 14px;
+    }
+
+    p {
+      font-size: 11px;
+    }
+  }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .user-workbench {
+    &__layout {
+      min-height: calc(100vh - 60px);
+    }
+
+    &__main {
+      width: 100%;
+      padding: 15px;
+    }
+  }
+
+  .workbench-hero {
+    min-height: 175px;
+    padding: 23px;
+
+    h1 {
+      font-size: 29px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+
+    &__visual {
+      right: -140px;
+      opacity: 0.3;
+    }
+  }
+
+  .workbench-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workbench-section {
+    &__heading {
+      h2 {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .user-workbench {
+    &__main {
+      padding: 13px;
+    }
+  }
+
+  .workbench-hero {
+    min-height: 165px;
+    padding: 20px;
+
+    h1 {
+      font-size: 26px;
+    }
+
+    &__eyebrow {
+      font-size: 10px;
+    }
+
+    &__visual {
+      right: -190px;
+    }
+  }
+
+  .workbench-actions {
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  .workbench-section {
+    margin-top: 19px;
+
+    &__heading {
+      margin-bottom: 12px;
+
+      h2 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .workbench-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 13px;
+  }
+
+  .workbench-panel {
+    padding: 14px;
+
+    &__heading {
+      h2 {
+        font-size: 15px;
+      }
+    }
+  }
+
+  .workbench-tools {
+    &__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .recent-project {
+    gap: 9px;
+
+    &__thumbnail {
+      width: 65px;
+      height: 50px;
+    }
+
+    &__content {
+      h3 {
+        font-size: 12px;
+      }
+
+      p {
+        font-size: 10px;
+      }
+    }
+  }
+
+  .workbench-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .workbench-hero {
+    h1 {
+      font-size: 23px;
+    }
+  }
+
+  .work-action {
+    min-height: 100px;
+    padding: 12px;
+    gap: 10px;
+
+    &__icon {
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+    }
+
+    h3 {
+      font-size: 13px;
+    }
+
+    p {
+      font-size: 10px;
+    }
+  }
+
+  .workbench-tools {
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .workbench-panel {
+    padding: 12px;
+  }
+}

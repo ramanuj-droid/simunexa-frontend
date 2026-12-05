@@ -1,5 +1,4 @@
 
-import Header from "../components/Header";
 import Footer from "../components/Footer";
 
 import IntroSection from "./components/IntroSection";
@@ -10,7 +9,6 @@ import "./auth.scss";
 export default function AuthPage() {
   return (
     <>
-      <Header />
 
       <main className="auth-page">
         <div className="auth-page__intro">

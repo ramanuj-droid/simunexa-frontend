@@ -1,0 +1,362 @@
+
+.explore-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  min-height: 340px;
+  padding: 42px 46px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #f0f6ff 0%, #e5f0ff 55%, #dceaff 100%);
+  border: 1px solid #d8e6fa;
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #1265d8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  &__eyebrow-line {
+    width: 25px;
+    height: 2px;
+    background: #1265d8;
+    border-radius: 5px;
+  }
+
+  h1 {
+    max-width: 580px;
+    margin: 0;
+    color: #101d3a;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+
+    span {
+      display: block;
+      color: #1265d8;
+    }
+  }
+
+  &__description {
+    max-width: 530px;
+    margin: 18px 0 23px;
+    color: #526580;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 490px);
+    height: 52px;
+    padding: 5px 6px 5px 15px;
+    background: #fff;
+    border: 1px solid #d6e2f3;
+    border-radius: 9px;
+    box-shadow: 0 5px 18px rgba(31, 77, 135, 0.07);
+
+    > svg {
+      flex-shrink: 0;
+      width: 19px;
+      height: 19px;
+      color: #8193ac;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #17233d;
+      font-family: inherit;
+      font-size: 12px;
+
+      &::placeholder {
+        color: #91a0b5;
+      }
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 17px;
+      border: none;
+      border-radius: 7px;
+      background: #1265d8;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #0755b5;
+      }
+
+      span {
+        font-size: 17px;
+      }
+    }
+  }
+
+  &__highlights {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 19px;
+    margin-top: 22px;
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #536783;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2682e9;
+    }
+  }
+
+  &__visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 260px;
+  }
+
+  &__visual-glow {
+    position: absolute;
+    width: 340px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(71, 145, 237, 0.2);
+    filter: blur(55px);
+  }
+
+  &__visual-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.24;
+    background-image:
+      linear-gradient(rgba(45, 111, 190, 0.17) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 111, 190, 0.17) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(to right, transparent, #000 35%, #000);
+  }
+
+  &__visual-image {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 260px;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(224, 238, 255, 0.12),
+        transparent 35%
+      ),
+      url("/images/engineering/explore-hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  &__visual-label {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+
+    span {
+      color: #1265d8;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    strong {
+      color: #536783;
+      font-size: 9px;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  &__floating-card {
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 15px;
+    border: 1px solid #e1eaf6;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 25px rgba(25, 67, 121, 0.12);
+    backdrop-filter: blur(10px);
+
+    > div:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    strong {
+      color: #17233d;
+      font-size: 12px;
+    }
+
+    span {
+      color: #74849b;
+      font-size: 10px;
+    }
+  }
+
+  &__floating-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+    background: #edf5ff;
+    color: #1265d8;
+
+    svg {
+      width: 21px;
+      height: 21px;
+    }
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1050px) {
+  .explore-hero {
+    grid-template-columns: 1fr 0.8fr;
+    padding: 35px 30px;
+
+    h1 {
+      font-size: 38px;
+    }
+
+    &__highlights {
+      gap: 12px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-hero {
+    grid-template-columns: 1fr;
+    padding: 32px 25px;
+
+    &__content {
+      max-width: 100%;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    &__visual {
+      min-height: 230px;
+      margin-top: 20px;
+    }
+
+    &__visual-image {
+      height: 220px;
+      max-width: 100%;
+    }
+
+    &__floating-card {
+      left: 8px;
+      bottom: 0;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .explore-hero {
+    padding: 25px 18px;
+    border-radius: 13px;
+
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+
+    &__description {
+      font-size: 13px;
+    }
+
+    &__search {
+      height: 48px;
+      gap: 8px;
+      padding-left: 10px;
+
+      input {
+        font-size: 10px;
+      }
+
+      button {
+        gap: 5px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+    }
+
+    &__highlights {
+      gap: 10px;
+
+      span {
+        font-size: 9px;
+      }
+    }
+
+    &__visual {
+      min-height: 190px;
+    }
+
+    &__visual-image {
+      height: 185px;
+    }
+  }
+}
