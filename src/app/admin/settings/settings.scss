@@ -1,0 +1,63 @@
+.admin-settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+
+  &__heading {
+    h2 {
+      margin: 0;
+      color: #171717;
+      font-size: 24px;
+      font-weight: 750;
+    }
+
+    p {
+      margin-top: 4px;
+      color: #737373;
+      font-size: 13px;
+    }
+  }
+
+  &__content {
+    width: 100%;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__panel,
+  &__placeholder {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+
+    h3 {
+      margin: 0;
+      color: #171717;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    p {
+      margin-top: 5px;
+      color: #737373;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-settings-page {
+    gap: 14px;
+
+    &__panel,
+    &__placeholder {
+      padding: 16px;
+    }
+  }
+}

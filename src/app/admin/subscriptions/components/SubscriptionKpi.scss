@@ -1,0 +1,118 @@
+
+.subscription-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.subscription-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e5eb;
+  border-radius: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: #f3b47d;
+    box-shadow: 0 4px 14px rgba(30, 30, 30, 0.04);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 78px;
+    height: 78px;
+    border-radius: 17px;
+
+    i {
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    &--orange {
+      color: #f36b16;
+      background: #fff2e7;
+    }
+
+    &--green {
+      color: #16803d;
+      background: #eaf7ed;
+    }
+
+    &--yellow {
+      color: #d97706;
+      background: #fff6e6;
+    }
+
+    &--red {
+      color: #dc2626;
+      background: #fff0ef;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 5px;
+      color: #171717;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      color: #344054;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+  }
+}
+
+// ================= RESPONSIVE =================
+
+@media (max-width: 1100px) {
+  .subscription-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .subscription-kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .subscription-kpi-card {
+    padding: 16px;
+    gap: 16px;
+
+    &__icon {
+      width: 60px;
+      height: 60px;
+
+      i {
+        font-size: 28px;
+      }
+    }
+
+    &__content {
+      h3 {
+        font-size: 24px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+  }
+}

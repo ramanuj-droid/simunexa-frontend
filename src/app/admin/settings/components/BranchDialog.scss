@@ -1,0 +1,241 @@
+
+.branch-dialog {
+  width: min(100%, 540px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #eee;
+
+    h2 {
+      margin: 0;
+      color: #171717;
+      font-size: 19px;
+      font-weight: 650;
+    }
+
+    p {
+      margin: 6px 0 0;
+      color: #777;
+      font-size: 13px;
+    }
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f5f5f5;
+    color: #555;
+    cursor: pointer;
+
+    &:hover {
+      background: #eee;
+      color: #ea7200;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 24px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      color: #333;
+      font-size: 13px;
+      font-weight: 600;
+
+      span {
+        color: #ea7200;
+      }
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #dedede;
+      border-radius: 8px;
+      outline: none;
+      background: #fff;
+      color: #222;
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: #ea7200;
+        box-shadow: 0 0 0 3px rgba(234, 114, 0, 0.08);
+      }
+
+      &::placeholder {
+        color: #aaa;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+  }
+
+  &__error {
+    color: #dc2626;
+    font-size: 11px;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    background: #fafafa;
+
+    strong {
+      color: #333;
+      font-size: 13px;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: #888;
+      font-size: 11px;
+    }
+  }
+
+  &__switch {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 42px;
+    height: 23px;
+    cursor: pointer;
+
+    input {
+      width: 0;
+      height: 0;
+      opacity: 0;
+
+      &:checked + span {
+        background: #ea7200;
+      }
+
+      &:checked + span::before {
+        transform: translateX(19px);
+      }
+    }
+
+    span {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: #ccc;
+      transition: background 0.2s ease;
+
+      &::before {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #fff;
+        content: "";
+        transition: transform 0.2s ease;
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 24px;
+    border-top: 1px solid #eee;
+  }
+
+  &__cancel,
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  &__cancel {
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #555;
+
+    &:hover {
+      background: #f5f5f5;
+    }
+  }
+
+  &__submit {
+    border: 1px solid #ea7200;
+    background: #ea7200;
+    color: #fff;
+
+    &:hover {
+      border-color: #d96800;
+      background: #d96800;
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .branch-dialog {
+    &__overlay {
+      padding: 12px;
+    }
+
+    &__header,
+    &__body {
+      padding: 18px;
+    }
+
+    &__footer {
+      padding: 15px 18px;
+    }
+  }
+}

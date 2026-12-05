@@ -1,0 +1,127 @@
+.admin-users-kpi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 112px;
+    padding: 22px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    &--orange {
+      background: #fff7f0;
+      border-color: #ffead9;
+
+      .admin-users-kpi__icon {
+        background: #ffead5;
+        color: #f47721;
+      }
+    }
+
+    &--green {
+      background: #f0faf3;
+      border-color: #dcf3e2;
+
+      .admin-users-kpi__icon {
+        background: #dcf5e3;
+        color: #16a34a;
+      }
+    }
+
+    &--red {
+      background: #fff3f3;
+      border-color: #ffe1e1;
+
+      .admin-users-kpi__icon {
+        background: #ffe0e0;
+        color: #dc2626;
+      }
+    }
+
+    &--blue {
+      background: #f1f6ff;
+      border-color: #e0eaff;
+
+      .admin-users-kpi__icon {
+        background: #dfebff;
+        color: #2563eb;
+      }
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+  }
+
+  &__content {
+    min-width: 0;
+
+    h3 {
+      margin: 0;
+      color: #171717;
+      font-size: 27px;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 5px 0 3px;
+      color: #404040;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    span {
+      color: #888;
+      font-size: 12px;
+    }
+  }
+}
+
+// Responsive
+
+@media (max-width: 1200px) {
+  .admin-users-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-users-kpi {
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    &__card {
+      min-height: 95px;
+      padding: 16px;
+    }
+
+    &__icon {
+      width: 54px;
+      height: 54px;
+    }
+
+    &__content {
+      h3 {
+        font-size: 23px;
+      }
+    }
+  }
+}

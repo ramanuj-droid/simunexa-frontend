@@ -1,0 +1,247 @@
+
+.website-footer {
+  width: 100%;
+  padding: 55px 5% 20px;
+  background: #0f1f3a;
+  color: #ffffff;
+
+  &__container {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  // TOP SECTION
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    padding-bottom: 45px;
+  }
+
+  // BRAND
+
+  &__brand {
+    max-width: 400px;
+
+    > p {
+      max-width: 350px;
+      margin: 18px 0 22px;
+      color: #b8c6dc;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+
+    svg {
+      width: 38px;
+      height: 38px;
+      color: #60a5fa;
+    }
+
+    span {
+      font-size: 25px;
+      font-weight: 750;
+      letter-spacing: -0.8px;
+    }
+  }
+
+  // SOCIAL ICONS
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 39px;
+      height: 39px;
+      border: 1px solid #344a6b;
+      border-radius: 10px;
+      color: #d7e5fa;
+      background: #192d4c;
+      text-decoration: none;
+      transition: all 0.2s ease;
+
+      i {
+        font-size: 19px;
+      }
+
+      &:hover {
+        color: #ffffff;
+        background: #1265d8;
+        border-color: #1265d8;
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  // LINKS GRID: 3 COLUMNS × 2 ROWS
+
+  &__links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 25px;
+  }
+
+  &__link-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+
+    h3 {
+      margin: 0 0 5px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    a {
+      color: #b8c6dc;
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #60a5fa;
+      }
+    }
+  }
+
+  // BOTTOM SECTION
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 22px;
+    border-top: 1px solid #293c58;
+
+    p {
+      margin: 0;
+      color: #91a4c0;
+      font-size: 12px;
+    }
+  }
+
+  &__bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    a {
+      color: #91a4c0;
+      font-size: 12px;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+// ========================================
+// TABLET
+// ========================================
+
+@media (max-width: 900px) {
+  .website-footer {
+    &__top {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    &__brand {
+      max-width: 500px;
+    }
+
+    &__links {
+      gap: 30px;
+    }
+  }
+}
+
+// ========================================
+// MOBILE
+// ========================================
+
+@media (max-width: 600px) {
+  .website-footer {
+    padding: 40px 20px 18px;
+
+    &__top {
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    &__links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 20px;
+    }
+
+    &__bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    &__bottom-links {
+      gap: 18px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .website-footer {
+    &__links {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+
+.website-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+
+  a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: all 0.25s ease;
+
+    svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    &:hover {
+      color: #ffffff;
+      background: #1265d8;
+      border-color: #1265d8;
+      transform: translateY(-3px);
+    }
+  }
+}

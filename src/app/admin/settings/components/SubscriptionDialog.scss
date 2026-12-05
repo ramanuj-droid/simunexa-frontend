@@ -1,0 +1,367 @@
+
+.subscription-dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 20, 20, 0.45);
+    backdrop-filter: blur(3px);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    h2 {
+      margin: 0;
+      color: #171717;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: #888888;
+      font-size: 12px;
+    }
+  }
+
+  &__heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #fff0e5;
+    color: #f47721;
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #737373;
+    cursor: pointer;
+
+    &:hover {
+      background: #f5f5f5;
+      color: #171717;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 24px;
+    overflow-y: auto;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+
+    > label {
+      color: #262626;
+      font-size: 13px;
+      font-weight: 650;
+
+      span {
+        color: #ef4444;
+      }
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid #dcdfe5;
+      border-radius: 9px;
+      outline: none;
+      background: #ffffff;
+      color: #262626;
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: #f47721;
+        box-shadow: 0 0 0 3px rgba(244, 119, 33, 0.09);
+      }
+
+      &::placeholder {
+        color: #a3a3a3;
+      }
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    strong {
+      display: block;
+      color: #262626;
+      font-size: 13px;
+    }
+
+    p {
+      margin: 3px 0 0;
+      color: #888888;
+      font-size: 12px;
+    }
+  }
+
+  &__switch {
+    position: relative;
+    display: inline-flex;
+    width: 44px;
+    height: 25px;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+
+      &:checked + .subscription-dialog__switch-track {
+        background: #f47721;
+
+        &::after {
+          transform: translateX(19px);
+        }
+      }
+
+      &:focus-visible + .subscription-dialog__switch-track {
+        outline: 3px solid rgba(244, 119, 33, 0.25);
+      }
+    }
+  }
+
+  &__switch-track {
+    width: 100%;
+    height: 25px;
+    border-radius: 20px;
+    background: #d4d4d4;
+    transition: background 0.2s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &__feature-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 13px;
+      border: 1px solid #f47721;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #f47721;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: #fff5ee;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #eeeeee;
+    border-radius: 9px;
+    background: #fafafa;
+
+    span {
+      color: #404040;
+      font-size: 13px;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #888888;
+      cursor: pointer;
+
+      &:hover {
+        background: #fff0f0;
+        color: #dc2626;
+      }
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 12px;
+    border: 1px dashed #dddddd;
+    border-radius: 9px;
+    color: #999999;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #eeeeee;
+    background: #ffffff;
+  }
+
+  &__cancel,
+  &__submit {
+    min-height: 42px;
+    padding: 0 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  &__cancel {
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    color: #404040;
+
+    &:hover {
+      background: #f5f5f5;
+    }
+  }
+
+  &__submit {
+    border: 1px solid #f47721;
+    background: #f47721;
+    color: #ffffff;
+
+    &:hover {
+      background: #e76512;
+      border-color: #e76512;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .subscription-dialog {
+    max-height: 95vh;
+    border-radius: 12px;
+
+    &__header,
+    &__footer {
+      padding: 15px;
+    }
+
+    &__body {
+      gap: 15px;
+      padding: 17px 15px;
+    }
+
+    &__heading {
+      h2 {
+        font-size: 15px;
+      }
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+  }
+}

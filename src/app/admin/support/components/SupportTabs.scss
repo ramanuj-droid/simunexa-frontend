@@ -1,0 +1,55 @@
+
+.support-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  width: fit-content;
+  border: 1px solid #e7e9ee;
+  border-radius: 9px;
+  background: #ffffff;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #747e8c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    i {
+      font-size: 17px;
+    }
+
+    &:hover:not(.active) {
+      background: #fff7f0;
+      color: #ed7415;
+    }
+
+    &.active {
+      background: #ed7415;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(237, 116, 21, 0.2);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .support-tabs {
+    width: 100%;
+
+    &__item {
+      flex: 1;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+}

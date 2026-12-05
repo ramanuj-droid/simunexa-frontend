@@ -1,0 +1,40 @@
+
+.subjects-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 28px;
+  background: #f8f9fb;
+
+  &__header {
+    h1 {
+      margin: 0 0 8px;
+      color: #171717;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      color: #667085;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .subjects-page {
+    padding: 18px;
+
+    &__header {
+      h1 {
+        font-size: 26px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+  }
+}

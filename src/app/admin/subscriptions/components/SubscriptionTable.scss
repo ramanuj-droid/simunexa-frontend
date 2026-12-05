@@ -1,0 +1,352 @@
+
+.subscription-table-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e5eb;
+  border-radius: 16px;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+
+    h2 {
+      margin: 0 0 6px;
+      color: #171717;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #667085;
+      font-size: 14px;
+    }
+  }
+}
+
+.subscription-table-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 360px;
+  padding: 12px 16px;
+  border: 1px solid #d9dee7;
+  border-radius: 11px;
+  background: #ffffff;
+
+  i {
+    color: #667085;
+    font-size: 19px;
+  }
+
+  input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #171717;
+    font-size: 14px;
+
+    &::placeholder {
+      color: #98a2b3;
+    }
+  }
+
+  &:focus-within {
+    border-color: #f36b16;
+    box-shadow: 0 0 0 3px rgba(243, 107, 22, 0.08);
+  }
+}
+
+// ================= TABLE =================
+
+.subscription-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.subscription-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+
+  thead {
+    background: #f8f9fb;
+
+    th {
+      padding: 17px 20px;
+      color: #344054;
+      font-size: 14px;
+      font-weight: 700;
+      border-top: 1px solid #eaecf0;
+      border-bottom: 1px solid #eaecf0;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #eaecf0;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #fffaf6;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    td {
+      padding: 15px 20px;
+      color: #344054;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+  }
+}
+
+// ================= USER =================
+
+.subscription-user {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff0e2;
+    color: #f36b16;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      color: #171717;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    span {
+      color: #667085;
+      font-size: 13px;
+    }
+  }
+}
+
+// ================= PLAN =================
+
+.subscription-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #fff5e8;
+  color: #b45309;
+  font-size: 13px;
+  font-weight: 600;
+
+  i {
+    color: #f28c28;
+    font-size: 15px;
+  }
+}
+
+// ================= STATUS =================
+
+.subscription-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &--active {
+    background: #e9f7ec;
+    color: #16803d;
+  }
+
+  &--expiring {
+    background: #fff4df;
+    color: #b76b08;
+  }
+
+  &--expired {
+    background: #ffebeb;
+    color: #d92d20;
+  }
+}
+
+// ================= ACTIONS =================
+
+.subscription-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e2e5eb;
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    i {
+      font-size: 18px;
+    }
+  }
+
+  &__view {
+    color: #344054;
+
+    &:hover {
+      border-color: #f36b16;
+      color: #f36b16;
+      background: #fff7f0;
+    }
+  }
+
+  &__delete {
+    color: #dc2626 !important;
+    background: #fff1f1 !important;
+    border-color: #ffe0e0 !important;
+
+    &:hover {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+    }
+  }
+}
+
+// ================= EMPTY STATE =================
+
+.subscription-table-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px;
+  text-align: center;
+
+  i {
+    margin-bottom: 12px;
+    color: #f36b16;
+    font-size: 38px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    color: #344054;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+    color: #98a2b3;
+    font-size: 13px;
+  }
+}
+
+// ================= PAGINATION =================
+
+.subscription-table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  border-top: 1px solid #eaecf0;
+
+  > span {
+    color: #667085;
+    font-size: 13px;
+  }
+}
+
+.subscription-pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  span {
+    color: #667085;
+    font-size: 13px;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d9dee7;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #344054;
+    cursor: pointer;
+
+    i {
+      font-size: 19px;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: #f36b16;
+      color: #f36b16;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ================= RESPONSIVE =================
+
+@media (max-width: 768px) {
+  .subscription-table-card {
+    &__header {
+      align-items: stretch;
+      flex-direction: column;
+      padding: 20px;
+
+      h2 {
+        font-size: 19px;
+      }
+    }
+  }
+
+  .subscription-table-search {
+    width: 100%;
+  }
+
+  .subscription-table-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px 20px;
+  }
+}

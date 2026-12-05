@@ -1,0 +1,135 @@
+
+.admin-users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+
+  &__filters {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    select {
+      height: 50px;
+      min-width: 170px;
+      padding: 0 14px;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      background: #fff;
+      color: #262626;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+
+      &:focus {
+        border-color: #f47721;
+      }
+    }
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: #fff;
+    color: #888;
+
+    &:focus-within {
+      border-color: #f47721;
+    }
+
+    input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #171717;
+      font-size: 14px;
+
+      &::placeholder {
+        color: #999;
+      }
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    p {
+      color: #525252;
+      font-size: 14px;
+    }
+  }
+
+  &__pagination-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    button {
+      padding: 9px 14px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      background: #fff;
+      color: #404040;
+      font-size: 13px;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        border-color: #f47721;
+        color: #f47721;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+
+    span {
+      color: #525252;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-users-page {
+    &__filters {
+      flex-wrap: wrap;
+    }
+
+    &__search {
+      max-width: 100%;
+      flex-basis: 100%;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-users-page {
+    gap: 18px;
+
+    &__filters {
+      select {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    &__pagination {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
