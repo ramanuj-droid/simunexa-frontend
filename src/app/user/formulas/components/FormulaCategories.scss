@@ -1,0 +1,153 @@
+
+.formula-categories {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(30, 50, 90, 0.05);
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 18px;
+
+    svg {
+      color: #1768df;
+    }
+
+    h2 {
+      margin: 0;
+      color: #172033;
+      font-size: 18px;
+      font-weight: 750;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.formula-category {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 54px;
+  padding: 9px 11px;
+  border: none;
+  border-bottom: 1px solid #edf0f5;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &:last-child {
+    border-bottom-color: transparent;
+  }
+
+  &:hover {
+    background: #f7f9fd;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9px;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+
+    h3 {
+      margin: 0;
+      color: #26334a;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 3px 0 0;
+      color: #8a95a8;
+      font-size: 10px;
+    }
+  }
+
+  &__arrow {
+    color: #63718a;
+    transition: transform 0.2s ease;
+  }
+
+  &.active {
+    border-left-color: #1677f9;
+    background: #eaf3ff;
+
+    .formula-category__content h3,
+    .formula-category__arrow {
+      color: #075bd8;
+    }
+
+    .formula-category__arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  &--blue .formula-category__icon {
+    color: #1265df;
+    background: #dcecff;
+  }
+
+  &--purple .formula-category__icon {
+    color: #7c3aed;
+    background: #eee5ff;
+  }
+
+  &--cyan .formula-category__icon {
+    color: #0891b2;
+    background: #d9f7ff;
+  }
+
+  &--green .formula-category__icon {
+    color: #15803d;
+    background: #dcfce7;
+  }
+
+  &--orange .formula-category__icon {
+    color: #ea580c;
+    background: #ffedd5;
+  }
+
+  &--pink .formula-category__icon {
+    color: #db2777;
+    background: #fce7f3;
+  }
+}
+
+@media (max-width: 600px) {
+  .formula-categories {
+    padding: 15px;
+
+    &__heading h2 {
+      font-size: 16px;
+    }
+  }
+
+  .formula-category {
+    min-height: 51px;
+
+    &__content p {
+      font-size: 9px;
+    }
+  }
+}

@@ -1,0 +1,150 @@
+
+.project-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 26px;
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+  }
+
+  &__icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #eaf3ff;
+    color: #1675ed;
+  }
+
+  &__text {
+    min-width: 0;
+
+    h1 {
+      margin: 0;
+      color: #14233f;
+      font-size: 27px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+
+    p {
+      margin: 5px 0 0;
+      color: #71809a;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  &__upload,
+  &__create {
+    height: 47px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 19px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__upload {
+    border: 1px solid #cbd9ee;
+    background: #ffffff;
+    color: #1675ed;
+
+    &:hover {
+      border-color: #1675ed;
+      background: #f3f8ff;
+    }
+  }
+
+  &__create {
+    border: 1px solid #1675ed;
+    background: #1675ed;
+    color: #ffffff;
+    box-shadow: 0 3px 9px rgba(22, 117, 237, 0.13);
+
+    &:hover {
+      border-color: #0862d3;
+      background: #0862d3;
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+
+    &__text {
+      h1 {
+        font-size: 24px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+
+    &__actions {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    &__info {
+      gap: 12px;
+    }
+
+    &__icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    &__text {
+      h1 {
+        font-size: 21px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    &__actions {
+      gap: 9px;
+    }
+
+    &__upload,
+    &__create {
+      flex: 1;
+      height: 43px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+}

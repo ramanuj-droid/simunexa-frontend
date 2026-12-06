@@ -1,0 +1,67 @@
+
+.formula-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 30px;
+
+  &__icon {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1685f8, #5145e5);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+  }
+
+  &__content {
+    h1 {
+      margin: 0 0 7px;
+      color: #172033;
+      font-size: 30px;
+      font-weight: 750;
+      letter-spacing: -0.8px;
+    }
+
+    p {
+      margin: 0;
+      color: #68758b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .formula-header {
+    gap: 14px;
+    margin-bottom: 24px;
+
+    &__icon {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border-radius: 15px;
+
+      svg {
+        width: 27px;
+        height: 27px;
+      }
+    }
+
+    &__content {
+      h1 {
+        font-size: 23px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}

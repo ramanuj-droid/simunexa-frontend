@@ -1,0 +1,133 @@
+
+.formula-filter {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(30, 50, 90, 0.06);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 17px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #1265df, #087df5);
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 18px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #24324b;
+      font-size: 13px;
+      font-weight: 700;
+
+      svg {
+        color: #1768df;
+      }
+    }
+
+    select {
+      width: 100%;
+      height: 39px;
+      padding: 0 11px;
+      border: 1px solid #cfd9eb;
+      border-radius: 9px;
+      outline: none;
+      background: #ffffff;
+      color: #29364d;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: #2878ed;
+        box-shadow: 0 0 0 3px rgba(40, 120, 237, 0.1);
+      }
+    }
+  }
+
+  &__types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+
+    button {
+      height: 36px;
+      border: 1px solid #cfd9eb;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #40516d;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #2878ed;
+        color: #1768df;
+      }
+
+      &.active {
+        border-color: #1768df;
+        background: #1768df;
+        color: #ffffff;
+      }
+    }
+  }
+
+  &__reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    height: 40px;
+    margin-top: 1px;
+    border: 1px solid #9cc8ff;
+    border-radius: 9px;
+    background: #eff7ff;
+    color: #075bd8;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #dcecff;
+      border-color: #2878ed;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .formula-filter {
+    &__body {
+      padding: 15px;
+      gap: 16px;
+    }
+  }
+}

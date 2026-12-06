@@ -1,0 +1,214 @@
+
+.formula-branches {
+  width: 100%;
+  margin-bottom: 30px;
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+
+    h2 {
+      margin: 0;
+      color: #172033;
+      font-size: 21px;
+      font-weight: 750;
+    }
+  }
+
+  &__heading-bar {
+    width: 5px;
+    height: 25px;
+    border-radius: 5px;
+    background: #1677f9;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+.formula-branch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 165px;
+  padding: 17px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(20, 35, 70, 0.09);
+
+    .formula-branch-card__arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+
+  &__arrow {
+    transition: transform 0.2s ease;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 750;
+  }
+
+  p {
+    min-height: 38px;
+    margin: 0 0 13px;
+    color: #53627b;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  &__bottom {
+    margin-top: auto;
+
+    span {
+      display: inline-flex;
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+  }
+
+  &--blue {
+    background: #eff6ff;
+    border-color: #d4e6ff;
+
+    .formula-branch-card__icon,
+    .formula-branch-card__bottom span {
+      color: #075bd8;
+      background: #dcecff;
+    }
+
+    .formula-branch-card__arrow {
+      color: #075bd8;
+    }
+  }
+
+  &--orange {
+    background: #fff7ed;
+    border-color: #ffdfbd;
+
+    .formula-branch-card__icon,
+    .formula-branch-card__bottom span {
+      color: #ea580c;
+      background: #ffead5;
+    }
+
+    .formula-branch-card__arrow {
+      color: #ea580c;
+    }
+  }
+
+  &--green {
+    background: #f0fdf4;
+    border-color: #c9f2d7;
+
+    .formula-branch-card__icon,
+    .formula-branch-card__bottom span {
+      color: #15803d;
+      background: #d9fbe5;
+    }
+
+    .formula-branch-card__arrow {
+      color: #15803d;
+    }
+  }
+
+  &--purple {
+    background: #f5f3ff;
+    border-color: #e3dcff;
+
+    .formula-branch-card__icon,
+    .formula-branch-card__bottom span {
+      color: #6d28d9;
+      background: #e9e1ff;
+    }
+
+    .formula-branch-card__arrow {
+      color: #6d28d9;
+    }
+  }
+
+  &--cyan {
+    background: #effaff;
+    border-color: #cceeff;
+
+    .formula-branch-card__icon,
+    .formula-branch-card__bottom span {
+      color: #087da9;
+      background: #d9f3ff;
+    }
+
+    .formula-branch-card__arrow {
+      color: #087da9;
+    }
+  }
+
+  &--pink {
+    background: #fff1f7;
+    border-color: #ffd8e9;
+
+    .formula-branch-card__icon,
+    .formula-branch-card__bottom span {
+      color: #be185d;
+      background: #ffe0ed;
+    }
+
+    .formula-branch-card__arrow {
+      color: #be185d;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .formula-branches__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .formula-branches {
+    &__heading h2 {
+      font-size: 18px;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
+  .formula-branch-card {
+    min-height: 150px;
+  }
+}

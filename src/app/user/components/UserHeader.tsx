@@ -21,11 +21,6 @@ const navigation = [
     icon: "projects",
   },
   {
-    label: "Library",
-    href: "/user/library",
-    icon: "library",
-  },
-  {
     label: "Tools",
     href: "/user/tools",
     icon: "tools",

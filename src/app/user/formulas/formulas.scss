@@ -1,0 +1,143 @@
+
+.formula-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f7f9fc;
+  color: #172033;
+
+  &__layout {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    min-height: calc(100vh - 70px);
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    min-height: calc(100vh - 70px);
+    margin-left: 0;
+    padding: 28px 30px;
+    overflow: hidden;
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+  }
+
+  &__dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 22px;
+    width: 100%;
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 25px;
+  }
+
+  &__right {
+    position: sticky;
+    top: 20px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 20px 2px;
+    border-top: 1px solid #e6ebf2;
+
+    p,
+    span {
+      margin: 0;
+      color: #8a95a8;
+      font-size: 12px;
+      font-weight: 500;
+    }
+  }
+}
+
+// Large tablets and smaller desktops
+@media (max-width: 1200px) {
+  .formula-page {
+    &__dashboard {
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 17px;
+    }
+
+    &__main {
+      padding: 24px;
+    }
+  }
+}
+
+// Tablets
+@media (max-width: 950px) {
+  .formula-page {
+    &__dashboard {
+      grid-template-columns: 1fr;
+    }
+
+    &__right {
+      position: static;
+      grid-row: 1;
+    }
+
+    &__left {
+      grid-row: 2;
+    }
+  }
+}
+
+// Mobile
+@media (max-width: 768px) {
+  .formula-page {
+    &__main {
+      width: 100%;
+      margin-left: 0;
+      padding: 18px;
+    }
+
+    &__left {
+      gap: 20px;
+    }
+
+    &__footer {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 25px;
+    }
+  }
+}
+
+// Small mobile
+@media (max-width: 480px) {
+  .formula-page {
+    &__main {
+      padding: 14px;
+    }
+
+    &__dashboard {
+      gap: 18px;
+    }
+
+    &__footer {
+      p,
+      span {
+        font-size: 11px;
+      }
+    }
+  }
+}
