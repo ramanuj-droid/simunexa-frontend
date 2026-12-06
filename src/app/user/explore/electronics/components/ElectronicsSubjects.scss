@@ -1,0 +1,272 @@
+
+.ece-subjects {
+  width: 100%;
+  margin-bottom: 32px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    h2 {
+      margin: 0;
+      color: #172033;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.35px;
+    }
+
+    p {
+      margin: 3px 0 0;
+      color: #778397;
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
+
+  &__heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    color: #3978bd;
+    background: #eaf2ff;
+    border-radius: 9px;
+  }
+
+  &__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    color: #426b9e;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: #214e85;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  &__card {
+    display: flex;
+    min-width: 0;
+    min-height: 92px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 6px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+
+    h3 {
+      max-width: 145px;
+      margin: 0;
+      color: #253044;
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 14px rgba(31, 45, 70, 0.08);
+    }
+
+    &--blue {
+      background: #e8f2ff;
+      border-color: #dceaff;
+
+      .ece-subjects__card-icon {
+        color: #3184d8;
+      }
+
+      &:hover {
+        border-color: #a9cefa;
+      }
+    }
+
+    &--purple {
+      background: #f0edff;
+      border-color: #e7e1ff;
+
+      .ece-subjects__card-icon {
+        color: #7966d7;
+      }
+
+      &:hover {
+        border-color: #c9bfff;
+      }
+    }
+
+    &--pink {
+      background: #fff0f3;
+      border-color: #ffe2e9;
+
+      .ece-subjects__card-icon {
+        color: #e16e8a;
+      }
+
+      &:hover {
+        border-color: #f5bdcc;
+      }
+    }
+
+    &--cyan {
+      background: #eaf6ff;
+      border-color: #dcefff;
+
+      .ece-subjects__card-icon {
+        color: #3997c5;
+      }
+
+      &:hover {
+        border-color: #b8e0f5;
+      }
+    }
+
+    &--orange {
+      background: #fff4e7;
+      border-color: #ffebd3;
+
+      .ece-subjects__card-icon {
+        color: #e99a36;
+      }
+
+      &:hover {
+        border-color: #f6d3a7;
+      }
+    }
+
+    &--green {
+      background: #e8f7f1;
+      border-color: #d8f0e7;
+
+      .ece-subjects__card-icon {
+        color: #339d7b;
+      }
+
+      &:hover {
+        border-color: #b5e3d2;
+      }
+    }
+
+    &--violet {
+      background: #f0efff;
+      border-color: #e5e3ff;
+
+      .ece-subjects__card-icon {
+        color: #7771d5;
+      }
+
+      &:hover {
+        border-color: #c9c5f6;
+      }
+    }
+
+    &--sky {
+      background: #eaf4ff;
+      border-color: #dcecff;
+
+      .ece-subjects__card-icon {
+        color: #528cc7;
+      }
+
+      &:hover {
+        border-color: #bfd8f5;
+      }
+    }
+  }
+
+  &__card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 27px;
+  }
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .ece-subjects {
+    &__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .ece-subjects {
+    &__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    &__card {
+      min-height: 88px;
+    }
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .ece-subjects {
+    &__header {
+      align-items: flex-start;
+    }
+
+    &__heading {
+      h2 {
+        font-size: 15px;
+      }
+
+      p {
+        max-width: 220px;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+    }
+
+    &__view-all {
+      font-size: 10px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    &__card {
+      min-height: 85px;
+
+      h3 {
+        font-size: 11px;
+      }
+    }
+  }
+}

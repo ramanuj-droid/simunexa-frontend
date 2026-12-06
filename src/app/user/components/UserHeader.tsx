@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -131,28 +130,16 @@ const UserHeader = () => {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <ellipse
-            cx="24"
-            cy="24"
-            rx="8"
-            ry="21"
+          <ellipse cx="24" cy="24" rx="8" ry="21"
             stroke="currentColor"
             strokeWidth="2.4"
           />
-          <ellipse
-            cx="24"
-            cy="24"
-            rx="8"
-            ry="21"
+          <ellipse cx="24" cy="24" rx="8" ry="21"
             transform="rotate(60 24 24)"
             stroke="currentColor"
             strokeWidth="2.4"
           />
-          <ellipse
-            cx="24"
-            cy="24"
-            rx="8"
-            ry="21"
+          <ellipse cx="24" cy="24" rx="8" ry="21"
             transform="rotate(120 24 24)"
             stroke="currentColor"
             strokeWidth="2.4"
@@ -182,34 +169,6 @@ const UserHeader = () => {
 
       {/* RIGHT ACTIONS */}
       <div className="user-header__actions">
-        {/* SEARCH */}
-        <div className="user-header__search">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle
-              cx="10.8"
-              cy="10.8"
-              r="6.8"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
-            <path
-              d="m16 16 5 5"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
-
-          <input
-            type="search"
-            placeholder="Search subjects, simulations, experiments..."
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-            aria-label="Search SimuNexa"
-          />
-
-          <kbd>Ctrl + K</kbd>
-        </div>
 
         {/* NOTIFICATIONS */}
         <button
@@ -247,9 +206,7 @@ const UserHeader = () => {
             </span>
 
             <svg
-              className={`user-header__chevron ${
-                profileOpen ? "open" : ""
-              }`}
+              className={`user-header__chevron ${ profileOpen ? "open" : "" }`}
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
@@ -271,24 +228,15 @@ const UserHeader = () => {
                 <span>Student Account</span>
               </div>
 
-              <Link
-                href="/user/profile"
-                onClick={() => setProfileOpen(false)}
-              >
+              <Link href="/user/profile" onClick={() => setProfileOpen(false)}>
                 <span>My Profile</span>
               </Link>
 
-              <Link
-                href="/user/settings"
-                onClick={() => setProfileOpen(false)}
-              >
+              <Link href="/user/settings" onClick={() => setProfileOpen(false)}>
                 <span>Settings</span>
               </Link>
 
-              <button
-                type="button"
-                onClick={() => setProfileOpen(false)}
-              >
+              <button type="button" onClick={() => setProfileOpen(false)}>
                 Sign Out
               </button>
             </div>

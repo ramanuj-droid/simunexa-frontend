@@ -1,0 +1,324 @@
+
+.mechanical-simulations {
+  width: 100%;
+  margin-bottom: 32px;
+
+  &__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 17px;
+
+    h2 {
+      margin: 5px 0 5px;
+      color: #172033;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.45px;
+    }
+
+    p {
+      max-width: 560px;
+      margin: 0;
+      color: #778397;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  &__eyebrow {
+    color: #5685ba;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+  }
+
+  &__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding-bottom: 3px;
+    color: #426b9e;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    span {
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      color: #214e85;
+
+      span {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.mechanical-simulation-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: #d3dfed;
+    box-shadow: 0 9px 24px rgba(34, 57, 88, 0.09);
+
+    .mechanical-simulation-card__image img {
+      transform: scale(1.05);
+    }
+
+    .mechanical-simulation-card__play {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: #ffffff;
+    }
+
+    .mechanical-simulation-card__action span {
+      transform: translateX(3px);
+    }
+  }
+
+  &__image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 155px;
+    overflow: hidden;
+    background: #edf3fa;
+
+    img {
+      transition: transform 0.4s ease;
+    }
+  }
+
+  &__number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 25px;
+    color: #ffffff;
+    background: rgba(24, 38, 59, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+  }
+
+  &__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    color: #3978bd;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      margin-left: 2px;
+    }
+  }
+
+  &__content {
+    padding: 13px 13px 14px;
+
+    h3 {
+      margin: 9px 0 6px;
+      color: #202d40;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    p {
+      min-height: 49px;
+      margin: 0;
+      color: #78869a;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    span:first-child {
+      color: #6683a5;
+      font-size: 8px;
+      font-weight: 750;
+      letter-spacing: 0.55px;
+    }
+
+    span:last-child {
+      padding: 4px 7px;
+      color: #39836e;
+      background: #eaf7f1;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+  }
+
+  &:nth-child(2) {
+    .mechanical-simulation-card__meta span:last-child {
+      color: #a87531;
+      background: #fff4e5;
+    }
+  }
+
+  &:nth-child(4) {
+    .mechanical-simulation-card__meta span:last-child {
+      color: #a87531;
+      background: #fff4e5;
+    }
+  }
+
+  &__action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 13px;
+    padding-top: 11px;
+    color: #4779ad;
+    border-top: 1px solid #edf0f5;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+
+    span {
+      font-size: 15px;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      color: #24568c;
+    }
+  }
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .mechanical-simulations {
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .mechanical-simulation-card {
+    &__image {
+      height: 175px;
+    }
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .mechanical-simulations {
+    &__header {
+      align-items: flex-start;
+
+      h2 {
+        font-size: 17px;
+      }
+
+      p {
+        max-width: 420px;
+      }
+    }
+
+    &__grid {
+      gap: 11px;
+    }
+  }
+
+  .mechanical-simulation-card {
+    &__image {
+      height: 145px;
+    }
+
+    &__content {
+      padding: 11px;
+    }
+
+    &__content h3 {
+      font-size: 12px;
+    }
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .mechanical-simulations {
+    &__header {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    &__view-all {
+      align-self: flex-end;
+    }
+  }
+
+  .mechanical-simulation-card {
+    &__image {
+      height: 190px;
+    }
+
+    &__content {
+      padding: 13px;
+    }
+
+    &__content h3 {
+      font-size: 13px;
+    }
+
+    &__content p {
+      min-height: auto;
+    }
+  }
+}
