@@ -1,0 +1,628 @@
+
+.gear-ratio-calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+
+  &__intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    h2 {
+      margin: 7px 0;
+      color: #17233e;
+      font-size: 23px;
+      font-weight: 850;
+    }
+
+    p {
+      margin: 0;
+      color: #718096;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+
+  &__eyebrow {
+    color: #1769df;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.1px;
+  }
+
+  &__reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid #dce7f5;
+    border-radius: 9px;
+    background: #fff;
+    color: #52647d;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+      border-color: #8dbaff;
+      background: #f4f8ff;
+      color: #1769df;
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  &__panel,
+  &__results {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e1eaf6;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(24, 55, 95, 0.025);
+  }
+
+  &__panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+
+    h3 {
+      margin: 0;
+      color: #17233e;
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: #8491a5;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+  }
+
+  &__panel-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eaf3ff;
+    color: #1769df;
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    > label {
+      color: #34445d;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    > input,
+    > select {
+      width: 100%;
+      height: 45px;
+      padding: 0 12px;
+      border: 1px solid #dce7f5;
+      border-radius: 9px;
+      outline: none;
+      background: #fff;
+      color: #17233e;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      transition: 0.2s ease;
+
+      &:focus {
+        border-color: #4389f5;
+        box-shadow: 0 0 0 3px rgba(8, 102, 245, 0.07);
+      }
+
+      &::placeholder {
+        color: #a0acbd;
+        font-weight: 400;
+      }
+    }
+
+    > select {
+      cursor: pointer;
+    }
+  }
+
+  &__input-group {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 45px;
+    overflow: hidden;
+    border: 1px solid #dce7f5;
+    border-radius: 9px;
+    background: #fff;
+    transition: 0.2s ease;
+
+    &:focus-within {
+      border-color: #4389f5;
+      box-shadow: 0 0 0 3px rgba(8, 102, 245, 0.07);
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      padding: 0 12px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #17233e;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 650;
+
+      &::placeholder {
+        color: #a0acbd;
+        font-weight: 400;
+      }
+    }
+
+    > span {
+      display: grid;
+      place-items: center;
+      min-width: 65px;
+      height: 100%;
+      padding: 0 9px;
+      border-left: 1px solid #e7edf5;
+      background: #f8faff;
+      color: #52647d;
+      font-size: 11px;
+      font-weight: 750;
+    }
+  }
+
+  &__hint {
+    color: #8a97aa;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  &__input-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: #f0f8ff;
+    color: #3573b8;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  &__error {
+    margin-top: 18px;
+    padding: 11px 12px;
+    border: 1px solid #ffd6d6;
+    border-radius: 8px;
+    background: #fff5f5;
+    color: #c33e3e;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* Main Gear Ratio */
+
+  &__ratio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 145px;
+    padding: 20px;
+    border: 1px solid #cfe2ff;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #f1f7ff, #f9fbff);
+    text-align: center;
+
+    > span {
+      color: #718096;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    > strong {
+      margin-top: 12px;
+      color: #1769df;
+      font-size: 35px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    > small {
+      margin-top: 7px;
+      color: #8491a5;
+      font-size: 10px;
+    }
+  }
+
+  /* Results */
+
+  &__result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  &__result-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 110px;
+    padding: 15px;
+    border: 1px solid #e7edf5;
+    border-radius: 11px;
+    background: #fbfdff;
+
+    > span {
+      color: #718096;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    > strong {
+      overflow-wrap: anywhere;
+      margin-top: 10px;
+      color: #17233e;
+      font-size: 20px;
+      font-weight: 850;
+      line-height: 1.3;
+    }
+
+    > small {
+      margin-top: 5px;
+      color: #8a97aa;
+      font-size: 10px;
+    }
+
+    &--highlight {
+      border-color: #cfe2ff;
+      background: #f1f7ff;
+
+      > strong {
+        color: #1769df;
+      }
+    }
+  }
+
+  &__behaviour {
+    font-size: 14px !important;
+  }
+
+  /* Rotation */
+
+  &__rotation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 14px;
+    border: 1px solid #e7edf5;
+    border-radius: 10px;
+    background: #fff;
+
+    > div:nth-child(2) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+
+      span {
+        color: #8491a5;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      strong {
+        color: #17233e;
+        font-size: 12px;
+        font-weight: 800;
+      }
+    }
+  }
+
+  &__rotation-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eaf3ff;
+    color: #1769df;
+  }
+
+  &__rotation-value {
+    color: #1769df;
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: 4px;
+  }
+
+  /* Gear Summary */
+
+  &__gear-summary {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #e7edf5;
+    border-radius: 10px;
+    background: #fbfdff;
+
+    > div:not(.gear-ratio-calculator__gear-divider) {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      span {
+        color: #8491a5;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      strong {
+        color: #17233e;
+        font-size: 13px;
+        font-weight: 850;
+      }
+    }
+
+    > div:last-child {
+      text-align: right;
+    }
+  }
+
+  &__gear-divider {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #eaf3ff;
+    color: #1769df;
+  }
+
+  &__result-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 20px;
+    color: #8491a5;
+    text-align: center;
+
+    svg {
+      color: #1769df;
+    }
+
+    p {
+      margin: 13px 0 5px;
+      color: #34445d;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    span {
+      font-size: 11px;
+    }
+  }
+
+  /* Formulas */
+
+  &__formulas {
+    padding: 21px;
+    border: 1px solid #e1eaf6;
+    border-radius: 15px;
+    background: #fff;
+  }
+
+  &__formula-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 17px;
+
+    h3 {
+      margin: 0;
+      color: #17233e;
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: #8491a5;
+      font-size: 10px;
+    }
+
+    > span {
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #f3f8ff;
+      color: #1769df;
+      font-size: 10px;
+      font-weight: 750;
+    }
+  }
+
+  &__formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #e7edf5;
+      border-radius: 10px;
+      background: #fbfdff;
+
+      > span {
+        color: #718096;
+        font-size: 10px;
+        font-weight: 750;
+      }
+
+      > strong {
+        overflow-wrap: anywhere;
+        color: #1769df;
+        font-size: 17px;
+        font-weight: 850;
+      }
+
+      > small {
+        color: #8491a5;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  &__note {
+    padding: 13px 15px;
+    border-left: 3px solid #4389f5;
+    border-radius: 0 8px 8px 0;
+    background: #f0f6ff;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.8;
+
+    strong {
+      color: #34445d;
+    }
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .gear-ratio-calculator {
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .gear-ratio-calculator {
+    gap: 17px;
+
+    &__intro {
+      align-items: flex-start;
+
+      h2 {
+        font-size: 19px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    &__reset {
+      min-height: 34px;
+      padding: 0 9px;
+      font-size: 11px;
+    }
+
+    &__panel,
+    &__results {
+      padding: 17px;
+    }
+
+    &__ratio-card {
+      min-height: 125px;
+
+      > strong {
+        font-size: 29px;
+      }
+    }
+
+    &__result-card {
+      min-height: 100px;
+      padding: 12px;
+
+      > strong {
+        font-size: 18px;
+      }
+    }
+
+    &__formula-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__formulas {
+      padding: 17px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .gear-ratio-calculator {
+    &__intro {
+      flex-direction: column;
+    }
+
+    &__result-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__rotation {
+      flex-wrap: wrap;
+    }
+
+    &__rotation-value {
+      margin-left: auto;
+    }
+
+    &__formula-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}

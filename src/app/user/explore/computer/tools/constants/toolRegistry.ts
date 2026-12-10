@@ -30,6 +30,14 @@ const simulatorTools = [
   "Memory Allocation Simulator",
 ];
 
+const calculatorTools = [
+  "Number System Converter",
+  "Binary Arithmetic Calculator",
+  "1's & 2's Complement Calculator",
+  "IEEE 754 Converter",
+  "Bitwise Operations Calculator",
+];
+
 const getWorkspaceType = (name: string): WorkspaceType => {
   if (visualizerTools.includes(name)) {
     return "visualizer";
@@ -37,6 +45,10 @@ const getWorkspaceType = (name: string): WorkspaceType => {
 
   if (simulatorTools.includes(name)) {
     return "simulator";
+  }
+
+  if (calculatorTools.includes(name)) {
+    return "calculator";
   }
 
   return "calculator";

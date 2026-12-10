@@ -1,20 +1,7 @@
-
 import Link from "next/link";
-import {
-  Sigma,
-  Thermometer,
-  ArrowLeftRight,
-  Layers,
-  MoveVertical,
-  Gauge,
-  Ruler,
-  Calculator,
-  CircleDot,
-  Waves,
-  Box,
-  DraftingCompass,
-  ArrowRight,
-  Cog,
+import { Sigma, Thermometer, ArrowLeftRight, Layers,
+  MoveVertical, Gauge, Ruler, Calculator, CircleDot,
+  Waves, Box, DraftingCompass, ArrowRight, Cog,
 } from "lucide-react";
 
 import "./MechanicalTools.scss";
@@ -50,36 +37,6 @@ const tools = [
     slug: "fluid-mechanics-calculator",
     icon: Gauge,
   },
-  {
-    title: "Engineering Measurement",
-    slug: "engineering-measurement",
-    icon: Ruler,
-  },
-  {
-    title: "Power & Efficiency Calculator",
-    slug: "power-efficiency-calculator",
-    icon: Calculator,
-  },
-  {
-    title: "Gear Ratio Calculator",
-    slug: "gear-ratio-calculator",
-    icon: Cog,
-  },
-  {
-    title: "Heat Transfer Calculator",
-    slug: "heat-transfer-calculator",
-    icon: Waves,
-  },
-  {
-    title: "Volume & Mass Calculator",
-    slug: "volume-mass-calculator",
-    icon: Box,
-  },
-  {
-    title: "Engineering Drawing Helper",
-    slug: "engineering-drawing-helper",
-    icon: DraftingCompass,
-  },
 ];
 
 export default function MechanicalTools() {
@@ -90,19 +47,13 @@ export default function MechanicalTools() {
           <div className="mechanical-tools__heading-icon">
             <Cog size={19} strokeWidth={2.3} />
           </div>
-
           <div>
             <h2>Engineering Tools</h2>
-            <p>
-              Calculate, convert and analyze with engineering tools.
-            </p>
+            <p> Calculate, convert and analyze with engineering tools. </p>
           </div>
         </div>
 
-        <Link
-          href="/user/explore/mechanical/tools"
-          className="mechanical-tools__view-all"
-        >
+        <Link href="/user/explore/mechanical/tools" className="mechanical-tools__view-all">
           View All
           <ArrowRight size={15} />
         </Link>
@@ -113,11 +64,8 @@ export default function MechanicalTools() {
           const Icon = tool.icon;
 
           return (
-            <Link
-              href={`/user/explore/mechanical/tools/${tool.slug}`}
-              key={tool.slug}
-              className="mechanical-tools__card"
-            >
+            <Link href={`/user/explore/mechanical/tools/${tool.slug}`}
+              key={tool.slug} className="mechanical-tools__card">
               <div className="mechanical-tools__card-icon">
                 <Icon size={19} strokeWidth={2.1} />
               </div>
@@ -126,10 +74,7 @@ export default function MechanicalTools() {
                 {tool.title}
               </span>
 
-              <ArrowRight
-                className="mechanical-tools__card-arrow"
-                size={15}
-              />
+              <ArrowRight className="mechanical-tools__card-arrow" size={15}/>
             </Link>
           );
         })}
