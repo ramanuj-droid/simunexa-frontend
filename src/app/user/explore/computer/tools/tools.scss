@@ -1,0 +1,79 @@
+
+.computer-tools-page {
+  min-height: 100vh;
+  background: #f7f9fc;
+  color: #172b4d;
+
+  &__layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 34px;
+    overflow: hidden;
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 42px;
+    padding: 20px 0;
+    border-top: 1px solid #e7edf5;
+
+    p,
+    span {
+      margin: 0;
+      color: #8491a5;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+}
+
+// Tablet
+@media (max-width: 1024px) {
+  .computer-tools-page {
+    &__main {
+      padding: 26px 22px;
+    }
+  }
+}
+
+// Mobile
+@media (max-width: 768px) {
+  .computer-tools-page {
+    &__layout {
+      display: block;
+    }
+
+    &__main {
+      padding: 22px 16px;
+    }
+
+    &__footer {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-top: 30px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .computer-tools-page {
+    &__main {
+      padding: 18px 12px;
+    }
+  }
+}

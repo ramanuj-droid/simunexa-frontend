@@ -35,11 +35,6 @@ export const workspaceItems: SidebarItem[] = [
     href: "/user/projects",
     icon: "folder",
   },
-  {
-    label: "Recent Work",
-    href: "/user/recent",
-    icon: "clock",
-  },
 ];
 
 // ENGINEERING BRANCHES
@@ -115,8 +110,8 @@ export const engineeringBranches: EngineeringBranch[] = [
     ],
   },
   {
-    label: "Control Systems",
-    href: "/user/explore/control-systems",
+    label: "Computer Science",
+    href: "/user/explore/computer",
     icon: "workflow",
     subjects: [
       {

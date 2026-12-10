@@ -1,0 +1,764 @@
+
+.experiment-page {
+  min-height: 70vh;
+  padding-bottom: 65px;
+  background: #fff;
+  color: #111b38;
+
+  --exp-blue: #0866f5;
+  --exp-blue-dark: #064fc4;
+  --exp-text: #111b38;
+  --exp-muted: #53627c;
+  --exp-border: #dfebfb;
+}
+
+.experiment-container {
+  width: min(1500px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* Page Introduction */
+
+.experiment-intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 24px 32px;
+  text-align: center;
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: #e8f2ff;
+    color: var(--exp-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+  }
+
+  h1 {
+    margin: 13px 0 12px;
+    color: var(--exp-text);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 850;
+    letter-spacing: -1.5px;
+
+    span {
+      color: var(--exp-blue);
+    }
+  }
+
+  p {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--exp-muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+/* Shared Section Heading */
+
+.experiment-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--exp-text);
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: -0.6px;
+  }
+
+  > p {
+    margin: 0;
+    color: var(--exp-muted);
+    font-size: 14px;
+  }
+}
+
+.experiment-heading-line {
+  width: 5px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--exp-blue);
+}
+
+/* Branch Categories */
+
+.experiment-branches {
+  padding-top: 4px;
+  padding-bottom: 38px;
+}
+
+.experiment-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.experiment-branch-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 14px 16px;
+  border: 1px solid #dceaff;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #f8fbff, #eff6ff);
+  text-decoration: none;
+  transition: 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #8bbcff;
+    box-shadow: 0 8px 20px rgba(8, 102, 245, 0.08);
+
+    .experiment-branch-card__arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #e2efff;
+    color: var(--exp-blue);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+
+    strong {
+      color: var(--exp-text);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    span {
+      color: #53627c;
+      font-size: 12px;
+    }
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: #164ca7;
+    transition: transform 0.2s ease;
+  }
+}
+
+/* Popular Experiments */
+
+.experiment-popular {
+  padding-bottom: 35px;
+}
+
+.experiment-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--exp-blue);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--exp-blue-dark);
+  }
+}
+
+.experiment-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.experiment-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e0ebf9;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(25, 75, 135, 0.045);
+  transition: 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: #b4d3ff;
+    box-shadow: 0 12px 28px rgba(25, 75, 135, 0.09);
+  }
+
+  &__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 132px;
+    overflow: hidden;
+    margin: 5px 5px 0;
+    border-radius: 12px;
+    background: #10243e;
+
+    &--circuit {
+      background:
+        radial-gradient(circle at 50% 45%, #23476a, transparent 55%),
+        linear-gradient(140deg, #07182c, #142d49);
+    }
+
+    &--logic {
+      background:
+        radial-gradient(circle at 50% 50%, #1e466c, transparent 60%),
+        #0b203a;
+    }
+
+    &--pendulum {
+      background:
+        radial-gradient(circle at 50% 50%, #294d6b, transparent 65%),
+        #11243a;
+    }
+
+    &--motor {
+      background:
+        radial-gradient(circle at 50% 50%, #36536b, transparent 60%),
+        #10243a;
+    }
+  }
+
+  &__visual-icon {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #d7eaff;
+  }
+
+  &__content {
+    padding: 12px 16px 15px;
+
+    h3 {
+      margin: 0 0 7px;
+      color: var(--exp-text);
+      font-size: 16px;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    > p {
+      min-height: 58px;
+      margin: 10px 0 13px;
+      color: #40506b;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #53627c;
+    font-size: 12px;
+
+    i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #7c8da7;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 39px;
+    padding: 7px 12px;
+    border: 1px solid var(--exp-blue);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--exp-blue);
+    font-size: 12.5px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: var(--exp-blue);
+      color: #fff;
+    }
+  }
+}
+
+.experiment-level {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+
+  &--beginner {
+    background: #0dbb72;
+  }
+
+  &--intermediate {
+    background: #f39a17;
+  }
+}
+
+/* CSS Experiment Artwork */
+
+.experiment-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Circuit artwork */
+
+.experiment-art--circuit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .circuit-wire {
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 3px;
+    background: #16baff;
+    transform: translateY(-50%);
+
+    &--left {
+      left: 12%;
+      border-radius: 8px 0 0 8px;
+    }
+
+    &--right {
+      right: 12%;
+      border-radius: 0 8px 8px 0;
+    }
+  }
+
+  .circuit-resistor {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 90px;
+    height: 25px;
+    border: 2px solid #d8e5f1;
+    border-radius: 5px;
+    background: #d7c7a0;
+    transform: rotate(-8deg);
+
+    span {
+      width: 7px;
+      height: 22px;
+      background: #b33b32;
+
+      &:nth-child(2) {
+        background: #e5b63b;
+      }
+
+      &:nth-child(3) {
+        background: #463b31;
+      }
+
+      &:nth-child(4) {
+        background: #bd493a;
+      }
+    }
+  }
+
+  .circuit-node {
+    position: absolute;
+    top: calc(50% - 5px);
+    width: 11px;
+    height: 11px;
+    border: 2px solid #5bd3ff;
+    border-radius: 50%;
+    background: #10243a;
+
+    &--left {
+      left: 12%;
+    }
+
+    &--right {
+      right: 12%;
+    }
+  }
+}
+
+/* Logic gate artwork */
+
+.experiment-art--logic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+
+  .logic-input {
+    font-size: 18px;
+    font-weight: 700;
+
+    &--second {
+      position: absolute;
+      left: 24%;
+      top: 62%;
+    }
+  }
+
+  .logic-gate {
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 53px;
+    border: 2px solid #4cc5ff;
+    border-radius: 5px 25px 25px 5px;
+    color: #6bd3ff;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .logic-output {
+    width: 32px;
+    height: 2px;
+    background: #4cc5ff;
+  }
+
+  .logic-result {
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+/* Pendulum artwork */
+
+.experiment-art--pendulum {
+  .pendulum-support {
+    position: absolute;
+    top: 23px;
+    left: 50%;
+    width: 100px;
+    height: 5px;
+    border-radius: 5px;
+    background: #b9d4e9;
+    transform: translateX(-50%);
+  }
+
+  .pendulum-string {
+    position: absolute;
+    top: 26px;
+    left: 50%;
+    width: 2px;
+    height: 76px;
+    background: #dcecff;
+    transform: rotate(22deg);
+    transform-origin: top center;
+  }
+
+  .pendulum-ball {
+    position: absolute;
+    top: 92px;
+    left: calc(50% + 27px);
+    width: 27px;
+    height: 27px;
+    border: 2px solid #c5d6e5;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff, #8da4ba 65%, #526c85);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Motor artwork */
+
+.experiment-art--motor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .motor-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 115px;
+    height: 59px;
+    border: 3px solid #8ea7bd;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #edf5fb, #728da7);
+    box-shadow: inset 0 0 12px rgba(25, 51, 76, 0.25);
+
+    span {
+      width: 3px;
+      height: 42px;
+      border-radius: 5px;
+      background: #5a7289;
+    }
+  }
+
+  .motor-shaft {
+    position: absolute;
+    left: calc(50% + 56px);
+    width: 35px;
+    height: 9px;
+    border-radius: 0 5px 5px 0;
+    background: #d7e6f1;
+  }
+}
+
+/* Learning Outcomes */
+
+.experiment-learning {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 30px;
+  border: 1px solid #e0edff;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #edf6ff, #e6f1ff);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 17px;
+    background: #d5eaff;
+    color: var(--exp-blue);
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0 0 18px;
+    color: var(--exp-text);
+    font-size: 21px;
+    font-weight: 850;
+  }
+
+  &__points {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #263b5d;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+
+      svg {
+        flex-shrink: 0;
+        color: var(--exp-blue);
+      }
+    }
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 1150px) {
+  .experiment-branch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .experiment-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experiment-learning {
+    align-items: flex-start;
+
+    &__points {
+      justify-content: flex-start;
+      gap: 15px 25px;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .experiment-container {
+    width: calc(100% - 32px);
+  }
+
+  .experiment-intro {
+    padding: 30px 16px 28px;
+
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .experiment-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+
+    h2 {
+      font-size: 21px;
+    }
+
+    > p {
+      padding-left: 18px;
+      font-size: 12px;
+    }
+  }
+
+  .experiment-branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .experiment-branch-card {
+    min-height: 68px;
+    padding: 10px;
+
+    &__icon {
+      width: 40px;
+      height: 40px;
+
+      svg {
+        width: 27px;
+        height: 27px;
+      }
+    }
+
+    &__text strong {
+      font-size: 12px;
+    }
+
+    &__text span {
+      font-size: 11px;
+    }
+  }
+
+  .experiment-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .experiment-card__visual {
+    height: 115px;
+  }
+
+  .experiment-card__content {
+    padding: 11px;
+
+    h3 {
+      font-size: 14px;
+    }
+
+    > p {
+      min-height: 90px;
+      font-size: 12px;
+    }
+  }
+
+  .experiment-card__meta {
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .experiment-card__button {
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .experiment-learning {
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px;
+
+    h2 {
+      font-size: 19px;
+    }
+
+    &__points {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+
+      span {
+        white-space: normal;
+      }
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .experiment-intro h1 {
+    font-size: 28px;
+  }
+
+  .experiment-branch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experiment-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experiment-card__visual {
+    height: 150px;
+  }
+
+  .experiment-card__content > p {
+    min-height: auto;
+  }
+
+  .experiment-view-all {
+    font-size: 12px;
+  }
+}

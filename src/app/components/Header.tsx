@@ -40,7 +40,6 @@ const Header = () => {
             Explore <i className="ri-arrow-down-s-line" />
           </Link>
 
-          <Link href="/subjects">Subjects</Link>
           <Link href="/experiments">Experiments</Link>
           <Link href="/about">About</Link>
         </nav>

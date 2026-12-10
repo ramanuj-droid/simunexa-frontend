@@ -1,22 +1,9 @@
-
 "use client";
 
 import Link from "next/link";
-import {
-  Code2,
-  Binary,
-  Database,
-  Network,
-  Cpu,
-  Braces,
-  Calculator,
-  GitBranch,
-  ShieldCheck,
-  HardDrive,
-  Clock,
-  ArrowLeftRight,
-  ArrowUpRight,
-  Settings,
+import {  Code2,  Binary,  Database,  Network,  Cpu,  Braces,
+  Calculator,  GitBranch,  ShieldCheck,  HardDrive,  Clock,
+  ArrowLeftRight,  ArrowUpRight,  Settings,
 } from "lucide-react";
 
 import "./ComputerTools.scss";
@@ -70,41 +57,6 @@ const tools = [
     icon: Calculator,
     color: "indigo",
     slug: "algorithm-calculator",
-  },
-  {
-    title: "Graph Algorithm Tool",
-    description: "Explore graph traversal and shortest path concepts.",
-    icon: GitBranch,
-    color: "yellow",
-    slug: "graph-algorithm-tool",
-  },
-  {
-    title: "Hash Generator",
-    description: "Generate common cryptographic hash values.",
-    icon: ShieldCheck,
-    color: "green",
-    slug: "hash-generator",
-  },
-  {
-    title: "Storage Unit Converter",
-    description: "Convert bytes, KB, MB, GB, and other storage units.",
-    icon: HardDrive,
-    color: "blue",
-    slug: "storage-unit-converter",
-  },
-  {
-    title: "Number System Calculator",
-    description: "Perform calculations across different number systems.",
-    icon: Binary,
-    color: "orange",
-    slug: "number-system-calculator",
-  },
-  {
-    title: "JSON Converter",
-    description: "Format, validate, and inspect JSON data.",
-    icon: ArrowLeftRight,
-    color: "purple",
-    slug: "json-converter",
   },
 ];
 

@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -62,7 +61,7 @@ const Hero = () => {
             </Link>
 
             <Link
-              href="/register"
+              href="/auth"
               className="hero__button hero__button--secondary"
             >
               Get Started
