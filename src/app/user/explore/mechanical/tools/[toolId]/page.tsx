@@ -11,6 +11,7 @@ import StressStrainCalculator from "../machine/StressStrainCalculator";
 import BeamDeflectionCalculator from "../machine/BeamDeflectionCalculator";
 import GearRatioCalculator from "../machine/GearRatioCalculator";
 import EngineeringDrawingHelper from "../machine/EngineeringDrawingHelper";
+import ThermodynamicsCalculator from "../machine/ThermodynamicsCalculator";
 
 import "./mechanical.scss";
 
@@ -69,6 +70,8 @@ export default async function MechanicalDynamicToolPage({
          return <GearRatioCalculator />;
       case "engineering-drawing-helper":
          return <EngineeringDrawingHelper />;
+      case "thermodynamics-calculator":
+         return <ThermodynamicsCalculator />;
       default:
         return <ToolPlaceholder title={tool.name} />;
     }

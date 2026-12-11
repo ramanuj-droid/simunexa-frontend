@@ -55,31 +55,6 @@ const tools = [
     slug: "series-parallel-calculator",
     icon: CircuitBoard,
   },
-  {
-    title: "Transformer Calculator",
-    slug: "transformer-calculator",
-    icon: Radio,
-  },
-  {
-    title: "Wire Size Calculator",
-    slug: "wire-size-calculator",
-    icon: Cable,
-  },
-  {
-    title: "Power Factor Calculator",
-    slug: "power-factor-calculator",
-    icon: Power,
-  },
-  {
-    title: "Magnetic Field Calculator",
-    slug: "magnetic-field-calculator",
-    icon: Magnet,
-  },
-  {
-    title: "Electrical Unit Converter",
-    slug: "electrical-unit-converter",
-    icon: ArrowLeftRight,
-  },
 ];
 
 export default function ElectricalTools() {
