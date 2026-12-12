@@ -1,25 +1,10 @@
-
 "use client";
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import {
-  Activity,
-  RotateCcw,
-  Calculator,
-  Zap,
-  Clock3,
-  TrendingUp,
-  TrendingDown,
-  Info,
-} from "lucide-react";
+import { Activity, RotateCcw, Calculator, Zap, Clock3, TrendingUp, TrendingDown, Info,} from "lucide-react";
 
-import {
-  calculateRCRL,
-  type RCRLInput,
-  type RCRLOperation,
-  type RCRLResult,
-} from "../engines/rc-rl-circuit";
+import { calculateRCRL, type RCRLInput, type RCRLOperation, type RCRLResult,} from "../engines/rc-rl-circuit";
 
 import "./RCRLCircuitCalculator.scss";
 

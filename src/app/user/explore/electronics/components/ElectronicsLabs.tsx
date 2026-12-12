@@ -1,11 +1,6 @@
 
 import Link from "next/link";
-import {
-  CircuitBoard,
-  Radio,
-  Waves,
-  Cpu,
-  ArrowRight,
+import { CircuitBoard, Radio, Waves, Cpu, ArrowRight,
   FlaskConical,
 } from "lucide-react";
 
@@ -20,7 +15,7 @@ const laboratories = [
     icon: ZapIcon,
     theme: "blue",
     difficulty: "Beginner",
-    href: "/user/explore/ece/laboratories/diode-characteristics",
+    href: "/user/explore/electronics/laboratories/diode-characteristics",
   },
   {
     id: "transistor-characteristics",
@@ -30,7 +25,7 @@ const laboratories = [
     icon: CircuitBoard,
     theme: "orange",
     difficulty: "Intermediate",
-    href: "/user/explore/ece/laboratories/transistor-characteristics",
+    href: "/user/explore/electronics/laboratories/transistor-characteristics",
   },
   {
     id: "logic-gates",
@@ -40,7 +35,7 @@ const laboratories = [
     icon: Cpu,
     theme: "green",
     difficulty: "Beginner",
-    href: "/user/explore/ece/laboratories/logic-gates",
+    href: "/user/explore/electronics/laboratories/logic-gates",
   },
   {
     id: "amplitude-modulation",
@@ -50,7 +45,7 @@ const laboratories = [
     icon: Radio,
     theme: "purple",
     difficulty: "Intermediate",
-    href: "/user/explore/ece/laboratories/amplitude-modulation",
+    href: "/user/explore/electronics/laboratories/amplitude-modulation",
   },
 ];
 

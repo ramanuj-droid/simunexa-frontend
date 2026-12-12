@@ -1,0 +1,466 @@
+
+.moment-inertia-calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #172554;
+
+  .mi-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .mi-panel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.035);
+  }
+
+  .mi-panel-heading,
+  .mi-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 26px;
+
+    h2 {
+      margin: 5px 0;
+      font-size: 20px;
+      font-weight: 750;
+      color: #172554;
+    }
+
+    p {
+      margin: 0;
+      color: #64748b;
+      font-size: 13px;
+    }
+  }
+
+  .mi-eyebrow {
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+  }
+
+  .mi-panel-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 25px;
+    font-weight: 700;
+  }
+
+  .mi-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+
+    label {
+      color: #334155;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    select,
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 45px;
+      padding: 0 13px;
+      border: 1px solid #dbe3ef;
+      border-radius: 9px;
+      outline: none;
+      background: #ffffff;
+      color: #172554;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+
+      &:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.11);
+      }
+    }
+  }
+
+  .mi-dimensions-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    span {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+  }
+
+  .mi-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+
+  .mi-input-with-unit {
+    position: relative;
+
+    input {
+      padding-right: 48px;
+    }
+
+    span {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 12px;
+      pointer-events: none;
+    }
+  }
+
+  .mi-info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #eff6ff;
+
+    > span {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  .mi-error {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+  }
+
+  .mi-calculate-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 22px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: #1d4ed8;
+    }
+
+    span {
+      font-size: 19px;
+    }
+  }
+
+  .mi-visual-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(145deg, #ffffff, #f8fbff);
+  }
+
+  .mi-diagram-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 750;
+  }
+
+  .mi-diagram-tag {
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .mi-section-svg {
+    display: block;
+    width: 100%;
+    max-height: 270px;
+    margin: 15px auto;
+    overflow: visible;
+  }
+
+  .mi-axis-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    color: #64748b;
+    font-size: 11px;
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .mi-axis-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .mi-axis-x {
+    background: #64748b;
+  }
+
+  .mi-axis-y {
+    background: #2563eb;
+  }
+
+  .mi-axis-center {
+    background: #f97316;
+  }
+
+  .mi-diagram-note {
+    margin: 15px 0 0;
+    color: #94a3b8;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .mi-visual-description {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+
+    h3 {
+      margin: 0 0 7px;
+      color: #172554;
+      font-size: 13px;
+    }
+
+    p {
+      margin: 0;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+  }
+
+  .mi-results {
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.035);
+  }
+
+  .mi-success-label {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 11px;
+    font-weight: 750;
+  }
+
+  .mi-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .mi-result-card {
+    position: relative;
+    min-width: 0;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+
+    > span {
+      display: block;
+      margin-bottom: 12px;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    strong {
+      display: block;
+      overflow-wrap: anywhere;
+      color: #172554;
+      font-size: 19px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    small {
+      display: block;
+      margin-top: 5px;
+      color: #94a3b8;
+      font-size: 11px;
+    }
+  }
+
+  .mi-result-primary {
+    border-color: #bfdbfe;
+    background: #f8fbff;
+
+    strong {
+      color: #1d4ed8;
+    }
+  }
+
+  .mi-result-symbol {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    color: rgba(37, 99, 235, 0.08);
+    font-size: 36px;
+    font-weight: 900;
+  }
+
+  .mi-formula-panel {
+    margin-top: 20px;
+    padding: 19px;
+    border-radius: 12px;
+    background: #f8fafc;
+
+    h3 {
+      margin: 0 0 15px;
+      color: #172554;
+      font-size: 14px;
+    }
+
+    p {
+      margin: 15px 0 0;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  .mi-formula-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    > div {
+      padding: 13px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #ffffff;
+    }
+
+    span {
+      display: block;
+      margin-bottom: 8px;
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    strong {
+      color: #1d4ed8;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+
+  .mi-disclaimer {
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+
+    strong {
+      color: #334155;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .mi-main-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mi-result-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .mi-panel,
+    .mi-results {
+      padding: 17px;
+    }
+
+    .mi-fields-grid,
+    .mi-formula-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mi-result-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mi-panel-heading h2,
+    .mi-results-heading h2 {
+      font-size: 17px;
+    }
+  }
+}

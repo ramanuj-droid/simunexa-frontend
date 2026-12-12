@@ -20,7 +20,7 @@ const simulations = [
     icon: CircuitBoard,
     theme: "blue",
     difficulty: "Beginner",
-    href: "/user/explore/ece/simulations/circuit-analysis",
+    href: "/user/explore/electronics/simulations/circuit-analysis",
   },
   {
     id: "digital-logic",
@@ -30,7 +30,7 @@ const simulations = [
     icon: Binary,
     theme: "purple",
     difficulty: "Beginner",
-    href: "/user/explore/ece/simulations/digital-logic",
+    href: "/user/explore/electronics/simulations/digital-logic",
   },
   {
     id: "signal-processing",
@@ -40,7 +40,7 @@ const simulations = [
     icon: Waves,
     theme: "green",
     difficulty: "Intermediate",
-    href: "/user/explore/ece/simulations/signal-processing",
+    href: "/user/explore/electronics/simulations/signal-processing",
   },
   {
     id: "amplitude-modulation",
@@ -50,7 +50,7 @@ const simulations = [
     icon: Radio,
     theme: "orange",
     difficulty: "Intermediate",
-    href: "/user/explore/ece/simulations/communication-system",
+    href: "/user/explore/electronics/simulations/communication-system",
   },
 ];
 

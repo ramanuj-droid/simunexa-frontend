@@ -123,7 +123,7 @@ export default function EceTools() {
           </div>
         </div>
 
-        <Link href="/user/explore/ece/tools" className="ece-tools__view-all">
+        <Link href="/user/explore/electronics/tools" className="ece-tools__view-all">
           View all tools
           <ArrowUpRight size={16} />
         </Link>
@@ -135,7 +135,7 @@ export default function EceTools() {
 
           return (
             <Link
-              href={`/user/explore/ece/tools/${tool.slug}`}
+              href={`/user/explore/electronics/tools/${tool.slug}`}
               className="ece-tools__card"
               key={tool.slug}
             >
